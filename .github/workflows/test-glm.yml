@@ -43,8 +43,20 @@ jobs:
         LD_LIBRARY_PATH: ${{ github.workspace }}/tools/lib
       steps:
         - uses: actions/checkout@v4
+        - name: Install ffmpeg
+          run: |
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
         - uses: astral-sh/setup-uv@v6
           with:
             enable-cache: true
         - run: uv sync --locked
         - run: uv run test.py
+
+        - uses: actions/upload-artifact@v4
+          with:
+            name: videos
+            path: outputs/**/*.mp4
+            if-no-files-found: error
+            compression-level: 0
+            retention-days: 14
