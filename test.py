@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import json
 import pandas as pd
 
-GLM_PATH = 'binary/glm'
+GLM_PATH = 'tools/bin/glm'
 
 with open('locations.json', 'r') as file:
     locations = json.load(file)
