@@ -1,0 +1,48 @@
+name: test-glm
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-glm:
+    runs-on: ubuntu-22.04
+    steps:
+        - name: Check out code
+          uses: actions/checkout@v4
+
+        - name: Set up QEMU
+          uses: docker/setup-qemu-action@v1
+          with:
+            platforms: all
+
+        - name: Set up Docker buildx
+          uses: docker/setup-buildx-action@v1
+
+        - name: Compile GLM for aarch64
+          run: |
+            docker run --platform linux/arm64/v8 --rm -v $(pwd)/glm:/glm quay.io/pypa/manylinux2014_aarch64 /bin/bash -c "\
+              git clone --recursive https://github.com/AquaticEcoDynamics/glm-aed.git && \
+              yum update -y && \
+              yum install epel-release -y && \
+              yum install -y netcdf-devel gd gd-devel gcc-gfortran && \
+              cd glm-aed/glm-source && \
+              mkdir binaries && \
+              ./build_glm.sh && \
+              cp /glm-aed/glm-source/binaries/glm_latest/glm /glm/ && \
+              cp /usr/lib64/{libgd.so.2,libjpeg.so.62,libnetcdf.so.7,libhdf5.so.8,libhdf5_hl.so.8,libsz.so.2,libaec.so.0,libXpm.so.4,libdl.so.2,libc.so.6,libm.so.6,libpng15.so.15} /glm/"
+            mkdir -p bin
+            sudo mv glm/glm bin/
+            sudo chmod +x bin/*
+            export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(pwd)/glm
+
+  test-glm:
+      runs-on: ubuntu-22.04
+      steps:
+        - uses: actions/checkout@v4
+        - uses: astral-sh/setup-uv@v6
+          with:
+            enable-cache: true
+        - run: uv sync --locked
+        - run: uv run test.py

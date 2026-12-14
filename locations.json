@@ -1,0 +1,23 @@
+{
+    "temperate-melbourne": {
+        "lat":-37.81361,
+        "lon":144.96306,
+        "start":"2025-01-01",
+        "end": "2025-12-31",
+        "source": "silo"
+    },
+    "tropical-brisbane": {
+        "lat": -27.4679,
+        "lon": 153.0281,
+        "start":"2025-01-01",
+        "end": "2025-12-31",
+        "source": "silo"
+    },
+    "cold-liawenee": {
+        "lat": -41.89970,
+        "lon": 146.66940,
+        "start":"2025-01-01",
+        "end": "2025-12-31",
+        "source": "silo"
+    }
+}

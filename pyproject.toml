@@ -1,0 +1,12 @@
+[project]
+name = "glm-test"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "glm-met",
+    "glm-py",
+]
+
+[tool.uv.sources]
+glm-py = { path = "glm-py-source-dist/glm_py-0.5.0+39.gf6a6ec6.dirty.tar.gz" }
+glm-met = { git = "https://github.com/cvergaras/glm_met" }
