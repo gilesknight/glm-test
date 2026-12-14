@@ -87,7 +87,7 @@ def profile_video(
         return [img, *ice, vline]
 
     frames = len(x_dates)
-    ani = animation.FuncAnimation(fig=fig, func=update, frames=frames, interval=1)
+    ani = animation.FuncAnimation(fig=fig, func=update, frames=50, interval=1)
     writer = animation.FFMpegWriter(fps=60, bitrate=1800)
     with tqdm(total=frames, desc='Rendering') as pbar:
         ani.save(video_fname, writer, progress_callback=lambda i, n: pbar.update(1))
