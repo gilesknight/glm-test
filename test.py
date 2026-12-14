@@ -1,10 +1,25 @@
 from glmpy import simulation, plots, morphometry
+from string import Template
+import subprocess
 import utils
 import matplotlib.pyplot as plt
 import json
 import pandas as pd
 
 GLM_PATH = 'tools/bin/glm'
+
+
+template = Template(
+    """
+    ---
+    title: "$title"
+    format: html
+    ---
+
+    ## Overview
+    {{< video $profile_video_path >}}
+    """
+)
 
 with open('locations.json', 'r') as file:
     locations = json.load(file)
@@ -41,4 +56,16 @@ for loc_name, loc_vals in locations.items():
 
     outputs = sim.run(glm_path=GLM_PATH)
 
+
     utils.profile_video(sim, outputs, f'{sim.get_sim_dir()}/{loc_name}.mp4')
+
+    qmd_content = template.substitute(
+        title=loc_name,
+        profile_video_path=f"{loc_name}.mp4",
+    )
+
+    qmd_path = f'{sim.get_sim_dir()}/{loc_name}.qmd'
+    with open(qmd_path, "w") as f:
+        f.write(qmd_content)
+
+    subprocess.run(["quarto", "render", qmd_path], check=True)

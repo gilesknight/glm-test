@@ -1,8 +1,6 @@
 name: test-glm
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -43,6 +41,8 @@ jobs:
         LD_LIBRARY_PATH: ${{ github.workspace }}/tools/lib
       steps:
         - uses: actions/checkout@v4
+        - name: Install Quarto
+          uses: quarto-dev/quarto-actions/setup@v2
         - name: Install ffmpeg
           run: |
             sudo apt-get update
